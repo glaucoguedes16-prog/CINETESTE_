@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: cineteste-api
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build:server
+    startCommand: npm run start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3001
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: TMDB_TOKEN
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false

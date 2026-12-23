@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/api/tmdb/:path*", "destination": "/api/tmdb?__path=:path*" },
+    { "source": "/tmdb-img/:path*", "destination": "https://image.tmdb.org/:path*" },
+    { "source": "/((?!api/|tmdb-img/).*)", "destination": "/index.html" }
+  ]
+}
